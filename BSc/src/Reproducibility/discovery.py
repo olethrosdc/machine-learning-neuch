@@ -32,7 +32,7 @@ n_features=10000,
 # - which feature(s) you selected
 # - why you selected them
 # - how predictive they appear
-
+# - If you are using a chatbot, keep a separata log of your chatbot interactions and submit it.
 
 # ---------------------------------------------------------
 # Checkpoint

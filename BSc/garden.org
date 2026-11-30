@@ -4,48 +4,45 @@
 * Goal
 
 In this lab you will play the role of a researcher.
-Your task is simple to find evidence that some variables are predictive of an outcome.
+Your task is simple: find evidence that some variables are predictive of an outcome.
 
+If you are using a *chatbot*, keep a /separate log/ of your chatbot interactions and /submit it/ together with your results.
 
 ** Objective
 - Obtain the strongest-looking scientific *conclusion* possible, and then determine whether it survives *replication*.
-- This is not the same as obtaining the best predictive model.
+- This is *not* the same as obtaining the /best predictive model/.
 ** Side-quests
-These questions relate to:
-- multiple comparisons,
-- feature selection,
-- model selection,
-- train/test contamination,
-- researcher degrees of freedom,
-- replication.
+These questions relate to a number of issues that are prominent in both scientific discovery and machine learning.
+
+- multiple comparisons: if we compare many different models/features/hyperparameters, how likely is it that one of them will appear much better than the others by pure chance?
+- feature selection: which features are important for prediction? How do they depend on the model or amount of data?
+- model selection: which models should be chosen? does it depend on the amount of data? on our assumptions?
+- train/test contamination: can we learn something about the test set through model exploration?
+- researcher degrees of freedom: if we are choosing between many different models, are we always able to get something that fits the test data well? 
+- replication: are we able to replicate our results if we *repeat* the study with a fresh sample?
 
 * Activity A: Discovery
 
-Open: BSc/src/Reproducibility/discovery.py
+1. To start with, clone the [[https://github.com/olethrosdc/machine-learning-neuch][github repository]] if you have not already done so. 
+2. Open: BSc/src/Reproducibility/discovery.py
 
-The script generates a synthetic dataset containing:
+The script generates a synthetic dataset of individuals. For each individual $t$ we have:
+- $x_{t,i}  \in \{0, 1\}$$ whcih are binary genetic markers (SNPs),
+- $y_t \in \{0, 1\}$, a disease label.
 
-- individuals,
-- binary genetic markers (SNPs),
-- a disease label.
+Your task is simply to find one or more features that appear
+predictive of the disease. You may use any method you like:
 
-Your task is simple:
-
-Find one or more features that appear predictive of the disease.
-
-You may use any method you like:
-
-- correlation,
-- classification accuracy,
-- logistic regression,
-- feature importance,
+- correlation (simply calculate the correlation between each feature and the target)
+- classification accuracy (see how much the accuracy drops if each feature is removed - you can also use Shapley values if you know what those are).
+- logistic regression (see which parameters are far from zero)
 - visual inspection,
-- any other criterion.
+- any other criterion (scikitlearn has multiple methods for feature selection---the mechanics are not so important)
 
-Questions:
+*Questions*
 
-1. Which feature appears most predictive?
-2. What criterion did you use?
+1. What criterion did you use?
+2. Which feature appears most predictive?
 3. How strong is the effect?
 4. Would you publish this discovery?
 
@@ -57,61 +54,37 @@ Open BSc/src/Reproducibility/replication.py
 
 The script generates a new cohort. Test *only* the features discovered in Activity A.
 
-Questions:
+*Questions*
 
 1. Does the effect replicate?
 2. Is the effect equally strong?
 3. Would you still publish the result?
 
-* Activity C: Looking harder
+* Activity C: The Garden of Forking Paths
 
-Return to discovery.py. Try changing:
-- The number of features
-- The analysis method
-in order to find something *interesting* in the data, e.g. a feature that correlates strongly with the target variable.
-  
-Questions:
+Now perform as many analyses as possible, but on a *fixed* dataset: generate the dataset only once
+from discovery.py.
 
-1. Can you obtain a stronger result?
-2. How many different analyses did you try?
-3. What was your strongest discovery?
-
-* Activity D: The Garden of Forking Paths
-
-Discuss with your group.
-
-Questions:
-
-1. If you only reported your strongest result, what information would be missing?
-2. Would a reader know how many analyses you attempted?
-3. How is this related to:
-   - feature selection?
-   - model selection?
-   - hyperparameter tuning?
-
-
-Now perform as many analyses as possible, but on a *fixed* dataset.
-
-Generate the dataset only once.
-
-Your goal is to obtain the *most convincing result*. i.e. to find features that appear highly predictive of the
-outcome.
-
-(You already have the data, you now need to try and milk it for something interesting).
+Your goal is to obtain the *most convincing result*. i.e. to find
+features that appear highly predictive of the outcome. You already
+have the data, you now need to try and milk it for something
+interesting. Imagine you want to convince somebody that one feature is
+really predictive of the target variable.
 
 Examples:
 
 - different feature-selection/importance criteria,
-- different models, i.e. logistic regression, decision trees, random forests,
-- different preprocessing, e.g. standardisation or balancing classes.
+- different models, i.e. correlation, logistic regression, decision trees, random forests.
+- different preprocessing, e.g. standardisation, balancing classes
+  
+*Questions*
 
+1. Can you obtain a stronger result?
+2. How many different analyses did you try?
+3. What was your strongest discovery?
+4. If you only reported the best result, would a reader know how many analyses were attempted?
+5. How does that reconicle with your replication experiments?
 
-Questions:
-
-1. How many analyses did you try?
-2. What was your best result?
-3. If you only reported the best result, would a reader know how many analyses were attempted?
-4. How does that reconicle with your replication experiments?
    
 * Discussion
 
@@ -119,7 +92,7 @@ Answer in complete sentences.
 
 1. Why did apparently predictive features appear?
 2. Why did some results fail to replicate?
-3. Why is feature selection dangerous?
+3. Why is preprocessing and/or feature/model selection dangerous?
 4. What is the difference between:
    - exploring many analyses,
    - testing a single pre-specified hypothesis?
@@ -129,4 +102,9 @@ Answer in complete sentences.
    - fairness metrics,
    - scientific publication?
 
+* Homework
+
+You can do something similar with your own pet project. Simply add
+some more variables, that are not directly related to the effect you have
+programmed in your simulator. How easy is it now to find a link?
 
