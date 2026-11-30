@@ -27,7 +27,7 @@ These questions relate to a number of issues that are prominent in both scientif
 2. Open: BSc/src/Reproducibility/discovery.py
 
 The script generates a synthetic dataset of individuals. For each individual $t$ we have:
-- $x_{t,i}  \in \{0, 1\}$$ whcih are binary genetic markers (SNPs),
+- $x_{t,i}  \in \{0, 1\}$ which are binary genetic markers (SNPs),
 - $y_t \in \{0, 1\}$, a disease label.
 
 Your task is simply to find one or more features that appear
