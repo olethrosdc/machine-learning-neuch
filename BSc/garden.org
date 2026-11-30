@@ -4,15 +4,12 @@
 * Goal
 
 In this lab you will play the role of a researcher.
-
-Your task is simple:
-
-- Find evidence that some variables are predictive of an outcome.
+Your task is simple to find evidence that some variables are predictive of an outcome.
 
 
 ** Objective
-- *Not* to obtain the best predictive model.
 - Obtain the strongest-looking scientific *conclusion* possible, and then determine whether it survives *replication*.
+- This is not the same as obtaining the best predictive model.
 ** Side-quests
 These questions relate to:
 - multiple comparisons,
@@ -22,12 +19,9 @@ These questions relate to:
 - researcher degrees of freedom,
 - replication.
 
-
 * Activity A: Discovery
 
-Open:
-
-BSc/src/Reproducibility/discovery.py
+Open: BSc/src/Reproducibility/discovery.py
 
 The script generates a synthetic dataset containing:
 
@@ -59,13 +53,9 @@ We then pause to discuss your results.
 
 * Activity B: Replication
 
-Open:
+Open BSc/src/Reproducibility/replication.py
 
-BSc/src/Reproducibility/replication.py
-
-The script generates a new cohort.
-
-Test only the features discovered in Activity A.
+The script generates a new cohort. Test *only* the features discovered in Activity A.
 
 Questions:
 
@@ -73,16 +63,13 @@ Questions:
 2. Is the effect equally strong?
 3. Would you still publish the result?
 
-
 * Activity C: Looking harder
 
-Return to discovery.py.
-
-Try changing:
-
-- the number of features,
-- the analysis method,
-
+Return to discovery.py. Try changing:
+- The number of features
+- The analysis method
+in order to find something *interesting* in the data, e.g. a feature that correlates strongly with the target variable.
+  
 Questions:
 
 1. Can you obtain a stronger result?

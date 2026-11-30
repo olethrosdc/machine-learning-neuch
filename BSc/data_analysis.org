@@ -50,42 +50,11 @@
   \node [proc, right=of sampling] (analysis) {Data analysis};
   \draw [->] (dependencies)--(ethics);
   \draw [->] (ethics) |- (method.east) ;
-  \draw [->] (variables) |- (sampling) ;
+  \draw [->] (variables) -- (sampling) ;
   \draw [->] (sampling) -- (analysis) ;
   \draw [->] (method.south) -| (analysis) ;
 \end{tikzpicture}
 #+END_EXPORT
-* The pipeline
-** Pipeline
-\begin{tikzpicture}[>=triangle 60, start chain=going below,node distance=6mm and 40mm]
-\tikzset{
-  base/.style={draw, on chain, on grid, align=center, minimum height=4ex},
-  proc/.style={base, rectangle, text width=8em},
-  test/.style={base, diamond, aspect=2, text width=5em},
-  term/.style={proc, rounded corners},
-  % coord node style is used for placing corners of connecting lines
-  coord/.style={coordinate, on chain, on grid, node distance=6mm and 25mm},
-  % nmark node style is used for coordinate debugging marks
-  nmark/.style={draw, cyan, circle, font={\sffamily\bfseries}},
-  % -------------------------------------------------
-  % Connector line styles for different parts of the diagram
-  norm/.style={->, draw, lcnorm},
-  free/.style={->, draw, lcfree},
-  cong/.style={->, draw, lccong},
-  it/.style={font={\small\itshape}}
-}
-\node[proc] (question) {Define scientific question};
-\node[proc, join] (variables) {Select variables};
-\node[proc, join] (dependencies) {Dependencies};
-\node[proc, join] (simulator) {Simulator};
-\node[proc, right=of question] (method) {Method};
-\draw[->] (question) -- (method);
-\draw[->] (variables) -- (method);
-\node[proc, right=of method] (sampling) {Collect data};
-\draw[->] (question) -- (method);
-\draw[->] (variables) -- (method);
-\end{tikzpicture}
-
 
 * Project
 ** Project components
@@ -111,11 +80,10 @@
 - Are women better than men in math?
 - Does coffee make you live longer?
 - Do lower speed limits decrease accidents?
-
-*** Problem Formulation vs. Model Fitting
-**** The "Hammer and Nail" Fallacy
+*** The "Hammer and Nail" Fallacy
 - Students often force every real-world problem into standard classification or regression because those algorithms are familiar.
 - Choosing the algorithm before defining the decision context leads to useless models.
+** Machine Learning vs Science
 
 *** Counterexample: Earthquake Prediction
 **** The Naïve Reduction (Classification)
