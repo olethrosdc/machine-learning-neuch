@@ -10,7 +10,7 @@ from generator import GWASData
 # Each column corresponds to a genetic marker.
 # y is a disease label.
 
-sim = GWASData()
+sim = GWASData(signal_strength=0.1)
 
 X, y = sim.generate(
 n_individuals=500,
@@ -28,6 +28,7 @@ n_features=10000,
 # - feature importance
 # - anything else
 #
+
 # Record:
 # - which feature(s) you selected
 # - why you selected them
