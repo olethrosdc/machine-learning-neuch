@@ -2,7 +2,7 @@
 # Activity A : Discovery
 # ---------------------------------------------------------
 
-from simulator import GWASData
+from generator import GWASData
 
 # Generate a dataset.
 #
